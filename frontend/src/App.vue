@@ -81,10 +81,10 @@ textarea { width: 100%; font-family: monospace; padding: 10px; }
 button:hover:not(:disabled) {
   /* box-shadow: [horizontal] [vertical] [blur] [spread] [color] */
   box-shadow: 0 0 15px rgba(100, 108, 255, 0.6);
-  transform: translateY(-2px); /* Optional: subtle "lift" effect */
+  transform: translateY(-2px); /* subtle "lift" effect */
 }
 
-/* Specific glow for the Personalised button if you want it to look different */
+/* Specific glow for the Personalised button */
 .premium-btn:hover:not(:disabled) {
   box-shadow: 0 0 20px rgba(155, 89, 182, 0.7); /* A softer purple glow */
 }
