@@ -35,6 +35,8 @@ The rules are:
 
 """
 
+
+
 #check quota
 def check_and_update_quota (user_id):
     today = datetime.now().strftime("%Y-%m-%d")
@@ -85,6 +87,8 @@ def generate_tier3(user_code, user_id,vector, is_manual=False):
 
             # Save to MongoDB (The "Learning" Step)
             doc = {
+                "user_id": user_id,
+                "timestamp": datetime.now(),
                 "code_snippet": user_code,
                 "explanation": ai_feedback,
                 "embedding": vector,
@@ -100,6 +104,9 @@ def generate_tier3(user_code, user_id,vector, is_manual=False):
         except Exception as e:
             print(f"CRITICAL ERROR: {str(e)}") 
             return jsonify({'error': str(e)}), 500
+        
+    
+
 
 @app.route('/api/submit', methods=['POST'])
 def submit_code():
