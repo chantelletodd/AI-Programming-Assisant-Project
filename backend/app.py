@@ -189,11 +189,25 @@ def submit_code():
     #tier 3 (using Gemini to generate custom feedback based on the student's code and the system prompt)
 
 
+@app.route('/api/analytics/<user_id>', methods=['GET'])
+def get_analytics(user_id):
+    #fetch the last 10 hints for the history list
+    history = list(solution_collection.find({"user_id": user_id}).sort("timestamp", -1).limit(10))   
 
-    
+    #aggregate topics for chart
+    pipeline = [
+        {"$match": {"user_id": user_id}},
+        {"$group": {"_id": "$topic", "count": {"$sum": 1}}}
+    ]
+    topic_counts = list(solution_collection.aggregate(pipeline))
+    return jsonify({
+        "history": [{
+            "history": history,
+            "stats": topic_counts
+        }]
+    })
 
-   
-   
+
 
 if __name__ == '__main__':
     #  use_reloader=False to stop the Windows socket conflict
