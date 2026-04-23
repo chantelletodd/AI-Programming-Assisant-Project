@@ -1,6 +1,7 @@
 import {createRouter, createWebHistory} from 'vue-router';
 import History from '../History.vue';
 import EditorView from '../EditorView.vue';
+import LandingPage from '../LandingPage.vue';
 
 
 const routes = [
@@ -11,6 +12,11 @@ const routes = [
     {
         path: '/',
         component: EditorView
+
+    },
+    {
+        path: '/landing',
+        component: LandingPage
     }
 ];
 

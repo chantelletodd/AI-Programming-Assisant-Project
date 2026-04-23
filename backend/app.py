@@ -189,7 +189,7 @@ def submit_code():
     #tier 3 (using Gemini to generate custom feedback based on the student's code and the system prompt)
 
 
-@app.route('/api/analytics/<user_id>', methods=['GET'])
+@app.route('/api/dashboard/<user_id>', methods=['GET'])
 def get_analytics(user_id):
     #fetch the last 10 hints for the history list
     history = list(solution_collection.find({"user_id": user_id}).sort("timestamp", -1).limit(10))   
@@ -200,11 +200,14 @@ def get_analytics(user_id):
         {"$group": {"_id": "$topic", "count": {"$sum": 1}}}
     ]
     topic_counts = list(solution_collection.aggregate(pipeline))
+    
+    # Convert MongoDB objects to be JSON-serializable
+    history = [{**h, "_id": str(h["_id"]), "timestamp": h["timestamp"].isoformat()} for h in history]
+    topics = [{"topic": t["_id"], "count": t["count"]} for t in topic_counts]
+    
     return jsonify({
-        "history": [{
-            "history": history,
-            "stats": topic_counts
-        }]
+        "history": history,
+        "topics": topics
     })
 
 
