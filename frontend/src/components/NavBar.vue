@@ -7,9 +7,9 @@
         Socratic
       </div>
       <div class="nav-links">
-        <a href="/" class="nav-link active">Editor</a>
+        <a href="/" class="nav-link">Editor</a>
         <a href="/history" class="nav-link">History</a>
-        <a href="#" class="nav-link">Docs</a>
+        <a href="/info" class="nav-link">Docs</a>
       </div>
     </nav>
 </template>

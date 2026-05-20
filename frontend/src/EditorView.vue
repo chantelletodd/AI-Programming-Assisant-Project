@@ -16,8 +16,8 @@
           ></textarea>
           
           <div class="actions">
-            <button class="buttons" @click="getHint(false)" :disabled="loading">Get Hint</button>
-            <button class="buttons premium-btn" @click="getHint(true)" :disabled="loading || credits <= 0">
+            <button class="buttons" @click="getHint()" :disabled="loading">Get Hint</button>
+            <button class="buttons premium-btn" @click="getPersonalisedHint()" :disabled="loading || credits <= 0">
               Personalised Hint ({{ credits }} left)
             </button>
           </div>
@@ -60,25 +60,45 @@ export default {
     }
   },
   methods: {
-    async getHint(isManual) {
+    async getHint() {
       this.loading = true;
       this.error = null;
       this.displayedFeedback = "";
       try {
         const response = await axios.post('/api/submit', {
           code: this.userCode,
-          user_id: this.userId,
-          force_fresh: isManual
+          user_id: this.userId
         });
-
         this.feedback = response.data.feedback;
         this.currentTier = response.data.tier;
         this.topic = response.data.topic;
         this.typeText();
-
-        if (isManual) this.credits--;
       } catch (err) {
         this.error = err.response?.data?.error || "Server connection failed";
+      } finally {
+        this.loading = false;
+      }
+    },
+    async getPersonalisedHint() {
+      this.loading = true;
+      this.error = null;
+      this.displayedFeedback = "";
+      try {
+        const response = await axios.post('/api/personalised-hint', {
+          code: this.userCode,
+          user_id: this.userId
+        });
+        this.feedback = response.data.feedback;
+        this.currentTier = response.data.tier;
+        this.topic = response.data.topic;
+        this.typeText();
+        this.credits--;
+      } catch (err) {
+        if (err.response?.status === 403) {
+          this.error = "You've used all your personalised hints for today.";
+        } else {
+          this.error = err.response?.data?.error || "Server connection failed";
+        }
       } finally {
         this.loading = false;
       }
