@@ -34,10 +34,15 @@ Before running this project, make sure you have:
 
 - **Python 3.10+** — [python.org](https://www.python.org/downloads/)
 - **Node.js 18+ and npm** — [nodejs.org](https://nodejs.org/)
-- **A Google Gemini API key** — obtainable from [Google AI Studio](https://aistudio.google.com/)
-- **A MongoDB Atlas cluster URI** — the cluster must contain a database called `ai_tutor_db` with a `submissions` collection that has a vector search index configured on the `embedding` field (768 dimensions)
+
+(Note: A pre-configured .env file with a temporary Gemini API key and a restricted MongoDB database user has been included in this submission ZIP for your convenience. No manual database setup or API key generation is required to grade this project).
 
 ---
+
+**MongoDB Vector Search Configuration:**
+To enable Tier 2 semantic caching, you must create an Atlas Vector Search index on the `submissions` collection using the JSON editor. Use the following exact configuration:
+
+
 
 ## Environment Variables
 
@@ -52,9 +57,23 @@ This file is not committed to the repository and must be created manually on eac
 
 ---
 
+
+
 ## Installation & Running
 
+To make testing as seamless as possible, automated startup scripts have been provided. These scripts will automatically create the Python virtual environment, install all dependencies from `requirements.txt`, and launch both the Vue frontend and Flask backend servers.
+
+**Choose the script for your operating system:**
+
+* **Windows:** Double-click the `start.bat` file in the root directory.
+* **macOS / Linux:** Open a terminal in the root directory and run:
+  ```bash
+  bash start.sh
+
+--------------------
+## Manual option (without scripts)
 Open **two terminals**, both starting from the project root (`3YP-Dev/`).
+
 
 ### Terminal 1 — Backend
 
@@ -89,7 +108,7 @@ npm run dev
 
 The frontend will be available at `http://localhost:5173` — open this in your browser.
 
----
+--------------------
 
 ## How It Works
 

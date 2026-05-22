@@ -99,6 +99,7 @@ export default {
     };
   },
 
+  // Fetch dashboard data on mount
   async mounted() {
     try {
       const { data } = await axios.get(`/api/dashboard/${this.userId}`);
@@ -111,17 +112,20 @@ export default {
     }
   },
 
+  // Calculate bar width as percentage of max count
   methods: {
+    // Returns a width percentage for the bar based on the count relative to the max count
     barWidth(count) {
       const max = Math.max(...this.topics.map(t => t.count));
       return max === 0 ? 0 : Math.round((count / max) * 100);
     },
     truncate(str) {
+      // Truncate code snippet to one line, max 60 chars, with ellipsis if too long
       if (!str) return '';
       const first = str.trim().split('\n')[0];
       return first.length > 60 ? first.slice(0, 60) + '…' : first;
     },
-    toggle(i) {
+    toggle(i) { // Toggle expanded index; collapse if clicking the same item
       this.expandedIndex = this.expandedIndex === i ? null : i;
     }
   }
@@ -209,7 +213,7 @@ export default {
 
 .bar-label {
   font-size: 0.78rem;
-  color: #c4bde8;
+  color: #ffffff;
   text-align: right;
   white-space: nowrap;
   overflow: hidden;
@@ -274,7 +278,7 @@ export default {
   flex-shrink: 0;
   font-size: 0.7rem;
   font-weight: 600;
-  color: rgba(167, 139, 250, 0.85);
+  color: rgba(255, 255, 255, 0.85);
   background: rgba(120, 60, 230, 0.2);
   border: 1px solid rgba(120, 60, 230, 0.3);
   padding: 2px 9px;
@@ -286,7 +290,7 @@ export default {
   flex: 1;
   font-family: 'Fira Code', monospace;
   font-size: 0.75rem;
-  color: #9d8fd4;
+  color: #d6d0ed;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -320,7 +324,7 @@ export default {
 .detail-code {
   font-family: 'Fira Code', monospace;
   font-size: 0.76rem;
-  color: #d4ccf5;
+  color: #ffffff;
   background: rgba(0, 0, 0, 0.3);
   border-radius: 8px;
   padding: 10px 12px;
@@ -331,7 +335,7 @@ export default {
 .detail-feedback {
   font-size: 0.85rem;
   line-height: 1.65;
-  color: #c4bde8;
+  color: #ffffff;
 }
 
 /* Expand animation */

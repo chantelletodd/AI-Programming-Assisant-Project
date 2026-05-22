@@ -165,20 +165,20 @@ export default {
   font-family: 'Instrument Serif', serif;
   font-weight: 400;
   font-size: 1.45rem;
-  color: #f0ecff;
+  color: #ffffff;
   margin-bottom: 12px;
   letter-spacing: -0.01em;
 }
 
 .section-intro {
-  color: rgba(230, 220, 255, 0.75);
+  color: rgb(255, 255, 255);
   font-size: 0.92rem;
   line-height: 1.7;
   margin-bottom: 18px;
 }
 
 .section-body {
-  color: rgba(230, 220, 255, 0.75);
+  color: rgb(255, 255, 255);
   font-size: 0.92rem;
   line-height: 1.7;
   margin-bottom: 10px;
@@ -195,11 +195,12 @@ export default {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  color: #ede9fa;
+  color: #ffffff;
   font-size: 0.92rem;
   line-height: 1.65;
 }
 
+/* Step number circles on the left of the steps list */
 .step-num {
   flex-shrink: 0;
   width: 26px;
@@ -207,7 +208,7 @@ export default {
   border-radius: 50%;
   background: rgba(120, 60, 230, 0.35);
   border: 1px solid rgba(120, 60, 230, 0.5);
-  color: #c4b5fd;
+  color: #ffffff;
   font-size: 0.78rem;
   font-weight: 700;
   display: flex;
@@ -215,7 +216,7 @@ export default {
   justify-content: center;
   margin-top: 2px;
 }
-
+/*Get hint badge */
 .inline-badge {
   display: inline-block;
   font-size: 0.75rem;
@@ -226,7 +227,7 @@ export default {
   padding: 2px 9px;
   border-radius: 100px;
 }
-
+/*Personalised hint badge */
 .inline-badge.premium {
   color: #c084fc;
   background: rgba(147, 51, 234, 0.18);
@@ -251,7 +252,7 @@ export default {
   font-family: 'DM Sans', sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #a78bfa;
+  color: #cbbafb;
   text-transform: uppercase;
   letter-spacing: 1.4px;
   background: rgba(120, 60, 230, 0.15);
@@ -261,8 +262,9 @@ export default {
   margin-bottom: 10px;
 }
 
+/* Tier description paragraphs*/
 .tier-item p {
-  color: rgba(230, 220, 255, 0.8);
+  color: rgb(255, 255, 255);
   font-size: 0.9rem;
   line-height: 1.65;
   margin-bottom: 6px;
@@ -270,8 +272,9 @@ export default {
 
 .tier-item p:last-child { margin-bottom: 0; }
 
+/*Tier 1 example message */
 .tier-example {
-  color: rgba(167, 139, 250, 0.65) !important;
+  color: rgb(255, 199, 250) !important;
   font-size: 0.84rem !important;
 }
 
@@ -297,7 +300,7 @@ export default {
 .compare-heading {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #e2d9ff;
+  color: #ffffff;
   margin-bottom: 12px;
   display: flex;
   align-items: center;
@@ -335,7 +338,7 @@ export default {
 }
 
 .compare-list li {
-  color: rgba(230, 220, 255, 0.78);
+  color: rgb(255, 255, 255);
   font-size: 0.88rem;
   line-height: 1.6;
   padding-left: 14px;
@@ -346,13 +349,13 @@ export default {
   content: '–';
   position: absolute;
   left: 0;
-  color: rgba(167, 139, 250, 0.5);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .compare-example {
   font-size: 0.84rem;
-  color: rgba(167, 139, 250, 0.7);
-  background: rgba(120, 60, 230, 0.1);
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(89, 23, 212, 0.318);
   border-left: 2px solid rgba(120, 60, 230, 0.35);
   padding: 10px 12px;
   border-radius: 0 8px 8px 0;
@@ -360,11 +363,12 @@ export default {
   font-style: italic;
 }
 
+/* Code variable example */
 .compare-example code {
   font-family: 'Fira Code', monospace;
   font-style: normal;
   font-size: 0.82rem;
-  color: #c4b5fd;
+  color: #ffa9e5;
 }
 
 .socratic-examples {
@@ -375,8 +379,9 @@ export default {
   margin: 14px 0;
 }
 
+/* Socratic Examples in the "Why Doesnt it just tell  Me the Answer section"*/
 .socratic-examples li {
-  color: rgba(167, 139, 250, 0.8);
+  color: rgb(255, 255, 255);
   font-size: 0.88rem;
   font-style: italic;
   line-height: 1.6;
@@ -397,7 +402,7 @@ export default {
   font-family: 'Fira Code', monospace;
   font-style: normal;
   font-size: 0.82rem;
-  color: #c4b5fd;
+  color: #ffffff;
 }
 
 @media (max-width: 580px) {

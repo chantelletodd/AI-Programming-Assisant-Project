@@ -2,14 +2,11 @@
     <!-- Navbar.vue -->
      <!-- Floating Nav Bar -->
     <nav class="navbar">
-      <div class="nav-logo">
-        <span class="nav-dot"></span>
-        Socratic
-      </div>
+    
       <div class="nav-links">
         <a href="/" class="nav-link">Editor</a>
         <a href="/history" class="nav-link">History</a>
-        <a href="/info" class="nav-link">Docs</a>
+        <a href="/info" class="nav-link">Info</a>
       </div>
     </nav>
 </template>
@@ -22,7 +19,7 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
-
+ 
   display: flex;
   align-items: center;
   gap: 32px;
@@ -40,24 +37,8 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: #e2d9ff;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
 
-.nav-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #8b5cf6;
-  box-shadow: 0 0 8px rgba(139, 92, 246, 0.8);
-}
+
 
 .nav-links {
   display: flex;
@@ -70,7 +51,7 @@
   border-radius: 100px;
   font-size: 0.82rem;
   font-weight: 500;
-  color: rgba(200, 190, 240, 0.65);
+  color: rgba(255, 255, 255);
   text-decoration: none;
   transition: all 0.2s ease;
   letter-spacing: 0.01em;
@@ -82,14 +63,6 @@
   box-shadow: 0 0 12px rgba(120, 60, 230, 0.25);
 }
 
-.nav-credits {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: rgba(180, 160, 255, 0.75);
-  white-space: nowrap;
-}
-.credit-icon { font-size: 0.7rem; color: #a78bfa; }
+
+
 </style>
