@@ -1,4 +1,4 @@
-# Socratic AI Tutor
+# Socratic AI Programming Assisant
 
 An intelligent Python coding feedback tool that guides students toward solutions through Socratic questioning rather than giving direct answers. Submissions are processed through a three-tier pipeline — syntax checking, a semantic cache, and generative AI — to deliver fast, cost-efficient, and educationally sound feedback.
 
