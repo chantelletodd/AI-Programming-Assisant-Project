@@ -2,7 +2,15 @@
 
 An intelligent Python coding feedback tool that guides students toward solutions through Socratic questioning rather than giving direct answers. Submissions are processed through a three-tier pipeline — syntax checking, a semantic cache, and generative AI — to deliver fast, cost-efficient, and educationally sound feedback.
 
+### Example Submission
+<img width="940" height="206" alt="image" src="https://github.com/user-attachments/assets/b73ee850-e0eb-4d47-b456-b80eb394a878" />
+
+### Submission History and Topics 
+<img width="940" height="350" alt="image" src="https://github.com/user-attachments/assets/d8829654-0eae-4970-ada2-f1cbb67102cb" />
+
+
 ---
+
 
 ## Project Structure
 
