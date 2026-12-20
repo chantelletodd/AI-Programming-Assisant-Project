@@ -43,8 +43,6 @@ Before running this project, make sure you have:
 - **Python 3.10+** — [python.org](https://www.python.org/downloads/)
 - **Node.js 18+ and npm** — [nodejs.org](https://nodejs.org/)
 
-(Note: A pre-configured .env file with a temporary Gemini API key and a restricted MongoDB database user has been included in this submission ZIP for your convenience. No manual database setup or API key generation is required to grade this project).
-
 ---
 
 **MongoDB Vector Search Configuration:**
